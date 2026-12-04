@@ -1,7 +1,9 @@
 What it infers:
 
 - **Paths** — detected from request URLs, with ID-like segments replaced by
-  `{param}` path parameters.
+  `{param}` path parameters. A request matching a template written by hand,
+  such as `/@{user}` for `/@jeremstar`, declares the template's parameters
+  where nothing does yet.
 - **Operations** — one per unique method + path, with an inferred `operationId`
   (e.g. `GET /users` → `ListUsers`, `GET /users/{id}` → `GetUserByID`).
 - **Query parameters** — schema inferred from values; comma-separated values

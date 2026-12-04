@@ -27,6 +27,8 @@ func TestInferOperationID(t *testing.T) {
 		{http.MethodOptions, "/users", "OptionsUsers"},
 		{"CONNECT", "/proxy", "ConnectProxy"},
 		{http.MethodGet, "/companyfacts/CIK{cik}.json", "ListCompanyfactsCikCikJSON"},
+		{http.MethodGet, "/@{user}", "GetUser"}, // a profile by its handle
+		{http.MethodGet, "/channels/@{handle}/videos", "ListChannelsHandleVideos"},
 	}
 
 	for _, tc := range tests {

@@ -755,5 +755,21 @@
 			},
 			"body": "\"Symbol\",\"Quantity\"\n\"AAPL\",\"10\""
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/@alice",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "text/html; charset=utf-8"
+			},
+			"body": "<!DOCTYPE html><title>alice</title>"
+		}
 	}
 ]
