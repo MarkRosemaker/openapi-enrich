@@ -1415,12 +1415,15 @@
                             "type": "string",
                             "format": "date-time",
                             "example": "2026-12-01T10:00:00Z"
+                          },
+                          "duration": {
+                            "type": "string",
+                            "example": "PT1M"
                           }
                         },
                         "required": [
                           "@type",
-                          "name",
-                          "uploadDate"
+                          "name"
                         ]
                       }
                     ]

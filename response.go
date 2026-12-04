@@ -12,6 +12,7 @@ import (
 
 	"github.com/MarkRosemaker/cassette"
 	"github.com/MarkRosemaker/openapi"
+	merge "github.com/MarkRosemaker/openapi-merge"
 	"github.com/go-api-libs/api/jsonld"
 )
 
@@ -166,7 +167,14 @@ func (g *ldGroup) schema() (*openapi.Schema, error) {
 		return nil, err
 	}
 
+	// items of one @type, as samples, merge into the one object they share
 	item := list.Items
+	if merge.IsSamples(item) {
+		if merged, ok := mergeHomogeneous(item.AnyOf); ok {
+			item = merged
+		}
+	}
+
 	if item == nil || g.typ == "" || item.Properties["@type"] == nil {
 		return item, nil
 	}
