@@ -1,6 +1,8 @@
 package enrich
 
 import (
+	"bytes"
+	"encoding/json/jsontext"
 	"fmt"
 	"mime"
 	"net/http"
@@ -90,16 +92,38 @@ const ExtensionJSONLD = "x-json-ld"
 
 // htmlMediaType is the media type of an HTML page: with the schema of the JSON-LD it carries, if it carries any.
 func htmlMediaType(body []byte) (*openapi.MediaType, error) {
-	ld, err := jsonld.Extract(body)
-	if err != nil {
+	var (
+		buf   bytes.Buffer
+		items int
+	)
+
+	enc := jsontext.NewEncoder(&buf)
+	if err := enc.WriteToken(jsontext.BeginArray); err != nil {
+		return nil, err
+	}
+
+	if err := jsonld.Each(bytes.NewReader(body), func(dec *jsontext.Decoder) error {
+		v, err := dec.ReadValue()
+		if err != nil {
+			return err
+		}
+
+		items++
+
+		return enc.WriteValue(v)
+	}); err != nil {
 		return nil, fmt.Errorf("reading the page's JSON-LD: %w", err)
 	}
 
-	if string(ld) == "[]" {
+	if items == 0 {
 		return &openapi.MediaType{}, nil
 	}
 
-	schema, err := newSchemaFromJSON(ld)
+	if err := enc.WriteToken(jsontext.EndArray); err != nil {
+		return nil, err
+	}
+
+	schema, err := newSchemaFromJSON(buf.Bytes())
 	if err != nil {
 		return nil, fmt.Errorf("creating schema from the page's JSON-LD: %w", err)
 	}
