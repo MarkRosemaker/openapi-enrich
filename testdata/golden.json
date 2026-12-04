@@ -1367,41 +1367,62 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "@type": {
-                        "type": "string",
-                        "example": "ProfilePage"
-                      },
-                      "mainEntity": {
+                    "oneOf": [
+                      {
+                        "title": "ProfilePage",
                         "type": "object",
                         "properties": {
                           "@type": {
                             "type": "string",
-                            "example": "Person"
+                            "const": "ProfilePage"
                           },
-                          "name": {
-                            "type": "string",
-                            "example": "Alice"
+                          "mainEntity": {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "string",
+                                "example": "Person"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Alice"
+                              }
+                            },
+                            "required": [
+                              "@type",
+                              "name"
+                            ]
                           }
                         },
                         "required": [
                           "@type",
-                          "name"
+                          "mainEntity"
                         ]
                       },
-                      "name": {
-                        "type": "string",
-                        "example": "A walk"
-                      },
-                      "uploadDate": {
-                        "type": "string",
-                        "format": "date-time",
-                        "example": "2026-12-01T10:00:00Z"
+                      {
+                        "title": "VideoObject",
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "const": "VideoObject"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "A walk"
+                          },
+                          "uploadDate": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2026-12-01T10:00:00Z"
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "name",
+                          "uploadDate"
+                        ]
                       }
-                    },
-                    "required": [
-                      "@type"
                     ]
                   }
                 },

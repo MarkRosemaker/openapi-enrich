@@ -19,8 +19,10 @@ What it infers:
   repeated observations are merged.
 - **JSON-LD in HTML** — a text/html page that carries JSON-LD, as schema.org
   data in `<script type="application/ld+json">` elements, gets the schema of
-  that data: a JSON array of what the elements hold, inferred as JSON is. The
-  media type is marked `x-json-ld`, so a client decodes the data from the page.
+  that data: a JSON array of what the elements hold, inferred as JSON is. Its
+  items are a union of an object for each `@type`, such as a `ProfilePage` and
+  a `VideoObject`, pinned to it and titled with it. The media type is marked
+  `x-json-ld`, so a client decodes each item into its own type.
 - **XML responses** — a text/xml, application/xml or +xml body is an object
   named after its root element (`xml.name`): its attributes are properties
   marked `xml.attribute`, its child elements properties, and a child element
