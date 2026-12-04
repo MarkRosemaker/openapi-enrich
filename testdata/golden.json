@@ -11,6 +11,34 @@
     }
   ],
   "paths": {
+    "/reports": {
+      "description": "Served on another host, under the base path of the document's server: a call there adds no server beside this one.",
+      "servers": [
+        {
+          "url": "https://reports.example.com/v1/"
+        }
+      ],
+      "get": {
+        "operationId": "ListReports",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/pages/{pageId}": {
       "parameters": [
         {

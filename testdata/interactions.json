@@ -739,5 +739,21 @@
 			},
 			"body": "<FlexStatementResponse timestamp='27 November, 2026 10:05 AM EST'>\n<Status>Fail</Status>\n<ErrorCode>1019</ErrorCode>\n<ErrorMessage>Statement generation in progress. Please try again shortly.</ErrorMessage>\n</FlexStatementResponse>"
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://reports.example.com/v1/reports",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "text/plain;charset=UTF-8"
+			},
+			"body": "\"Symbol\",\"Quantity\"\n\"AAPL\",\"10\""
+		}
 	}
 ]
