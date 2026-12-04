@@ -5,9 +5,9 @@ go 1.27
 require (
 	github.com/MarkRosemaker/cassette v0.0.0-20261204161455-66653c8bc940
 	github.com/MarkRosemaker/errpath v0.0.0-20261204161426-8a020848f27e
-	github.com/MarkRosemaker/openapi v0.0.0-20261204161533-991f487ea0b5
+	github.com/MarkRosemaker/openapi v0.0.0-20261204211836-d94a9b458d5e
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261204161622-8740e0d919d3
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261204161621-d9e75d0bb7c7
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261204212321-c23eba14fbde
 	github.com/ettle/strcase v0.2.0
 	github.com/go-api-libs/types v0.0.0-20261204161426-6197b1a356ee
 )

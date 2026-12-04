@@ -553,7 +553,7 @@
                     },
                     "website": {
                       "type": "string",
-                      "format": "uri",
+                      "format": "iri",
                       "example": "https://alice.example.com"
                     },
                     "created": {

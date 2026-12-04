@@ -78,7 +78,7 @@
 				"id": 42,
 				"name": "Bob",
 				"email": "alice@example.com",
-				"website": "https://alice.example.com",
+				"website": "https://bob.example.com/señor",
 				"created": "2026-01-02T03:04:05Z",
 				"birthday": "1990-05-06",
 				"ip": "192.168.0.1",
