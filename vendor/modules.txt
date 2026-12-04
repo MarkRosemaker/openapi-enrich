@@ -43,6 +43,10 @@ github.com/go-api-libs/types
 # golang.org/x/exp v0.0.0-20261204195416-b0c589a68986
 ## explicit; go 1.26.0
 golang.org/x/exp/maps
+# golang.org/x/net v0.63.0
+## explicit; go 1.26.0
+golang.org/x/net/html
+golang.org/x/net/html/atom
 # gopkg.in/yaml.v3 v3.0.1
 ## explicit
 gopkg.in/yaml.v3

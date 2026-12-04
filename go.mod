@@ -21,6 +21,7 @@ require (
 	github.com/MarkRosemaker/yaml v0.0.0-20261204161450-c61f0496ce87 // indirect
 	github.com/MarkRosemaker/yaml2json v0.0.0-20261204161427-500b828157d3 // indirect
 	golang.org/x/exp v0.0.0-20261204195416-b0c589a68986 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
