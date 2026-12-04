@@ -11,6 +11,16 @@
     }
   ],
   "paths": {
+    "/@{user}": {
+      "get": {
+        "description": "A template written by hand, its parameter part of a segment and declared nowhere: a call to it declares it.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/reports": {
       "description": "Served on another host, under the base path of the document's server: a call there adds no server beside this one.",
       "servers": [
