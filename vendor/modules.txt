@@ -13,16 +13,16 @@ github.com/MarkRosemaker/json2yaml
 # github.com/MarkRosemaker/jsonutil v0.0.0-20261204161428-cf407c45971b
 ## explicit; go 1.27
 github.com/MarkRosemaker/jsonutil
-# github.com/MarkRosemaker/openapi v0.0.0-20261204211836-d94a9b458d5e
+# github.com/MarkRosemaker/openapi v0.0.0-20261204220643-58d7e24581d6
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi
-# github.com/MarkRosemaker/openapi-edit v0.0.0-20261204161622-8740e0d919d3
+# github.com/MarkRosemaker/openapi-edit v0.0.0-20261204220744-44c2e2587da8
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-edit
-# github.com/MarkRosemaker/openapi-merge v0.0.0-20261204212321-c23eba14fbde
+# github.com/MarkRosemaker/openapi-merge v0.0.0-20261204220740-1db6d8614a43
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-merge
-# github.com/MarkRosemaker/ordmap v0.0.0-20261204161443-8f1fb63f5f03
+# github.com/MarkRosemaker/ordmap v0.0.0-20261204220606-8f7f72589055
 ## explicit; go 1.27
 github.com/MarkRosemaker/ordmap
 # github.com/MarkRosemaker/yaml v0.0.0-20261204161450-c61f0496ce87
@@ -37,7 +37,7 @@ github.com/ettle/strcase
 # github.com/go-api-libs/types v0.0.0-20261204161426-6197b1a356ee
 ## explicit; go 1.27
 github.com/go-api-libs/types
-# golang.org/x/exp v0.0.0-20261201173642-769317750722
+# golang.org/x/exp v0.0.0-20261204195416-b0c589a68986
 ## explicit; go 1.26.0
 golang.org/x/exp/maps
 # gopkg.in/yaml.v3 v3.0.1
