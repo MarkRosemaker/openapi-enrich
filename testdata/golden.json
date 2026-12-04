@@ -1355,6 +1355,67 @@
         },
         "security": []
       }
+    },
+    "/profile": {
+      "get": {
+        "operationId": "ListProfile",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "@type": {
+                        "type": "string",
+                        "example": "ProfilePage"
+                      },
+                      "mainEntity": {
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "example": "Person"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Alice"
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "name"
+                        ]
+                      },
+                      "name": {
+                        "type": "string",
+                        "example": "A walk"
+                      },
+                      "uploadDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-12-01T10:00:00Z"
+                      }
+                    },
+                    "required": [
+                      "@type"
+                    ]
+                  }
+                },
+                "x-json-ld": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {

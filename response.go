@@ -8,6 +8,7 @@ import (
 
 	"github.com/MarkRosemaker/cassette"
 	"github.com/MarkRosemaker/openapi"
+	"github.com/go-api-libs/api/jsonld"
 )
 
 // buildResponse constructs an openapi.Response from an observed HTTP response.
@@ -65,8 +66,13 @@ func buildResponse(resp *cassette.Response) (*openapi.Response, error) {
 		}
 
 	case mediaType == "text/html":
+		mt, err := htmlMediaType(resp.Body)
+		if err != nil {
+			return nil, err
+		}
+
 		r.Content = openapi.Content{}
-		r.Content.Set(openapi.MediaRange(mediaType), &openapi.MediaType{})
+		r.Content.Set(openapi.MediaRange(mediaType), mt)
 	}
 
 	return r, nil
@@ -76,4 +82,27 @@ func isJSONMediaType(mediaType string) bool {
 	return mediaType == "application/json" ||
 		strings.HasSuffix(mediaType, "+json") ||
 		strings.Contains(mediaType, "/json")
+}
+
+// ExtensionJSONLD marks an HTML media type whose schema is that of the JSON-LD the page carries, a JSON array of what
+// its <script type="application/ld+json"> elements hold, not of the page itself: a client decodes that data from it.
+const ExtensionJSONLD = "x-json-ld"
+
+// htmlMediaType is the media type of an HTML page: with the schema of the JSON-LD it carries, if it carries any.
+func htmlMediaType(body []byte) (*openapi.MediaType, error) {
+	ld, err := jsonld.Extract(body)
+	if err != nil {
+		return nil, fmt.Errorf("reading the page's JSON-LD: %w", err)
+	}
+
+	if string(ld) == "[]" {
+		return &openapi.MediaType{}, nil
+	}
+
+	schema, err := newSchemaFromJSON(ld)
+	if err != nil {
+		return nil, fmt.Errorf("creating schema from the page's JSON-LD: %w", err)
+	}
+
+	return &openapi.MediaType{Schema: schema, Extensions: openapi.Extensions(`{"` + ExtensionJSONLD + `":true}`)}, nil
 }
