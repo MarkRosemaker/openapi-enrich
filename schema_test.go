@@ -258,6 +258,7 @@ func TestStringFormat(t *testing.T) {
 		{"550e8400-e29b-41d4-a716-446655440000", openapi.FormatUUID},
 		{"https://example.com", openapi.FormatURI},
 		{"http://api.example.org/v1", openapi.FormatURI},
+		{"https://freepublicapis.com/dólar-y-monedas-api", openapi.FormatIRI}, // beyond ASCII, which a URI would escape
 		{"user@example.com", openapi.FormatEmail},
 		{"2024-01-15T10:30:00Z", openapi.FormatDateTime},
 		{"2026-10-05", openapi.FormatDate},
