@@ -3,7 +3,7 @@ module github.com/MarkRosemaker/openapi-enrich
 go 1.27
 
 require (
-	github.com/MarkRosemaker/cassette v0.0.0-20261127170207-3afd4a75907a
+	github.com/MarkRosemaker/cassette v0.0.0-20261204152234-9717abc5a027
 	github.com/MarkRosemaker/errpath v0.0.0-20261127001931-41afc0b86075
 	github.com/MarkRosemaker/openapi v0.0.0-20261201230310-255e8e872d18
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261201230354-3028303e3e25
