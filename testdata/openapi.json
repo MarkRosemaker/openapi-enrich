@@ -264,6 +264,40 @@
           }
         }
       ]
+    },
+    "/channel": {
+      "get": {
+        "description": "A Next.js page whose x-html names the values it carries: its JSON-LD, a member and a client component's props of its flight payload, whose schemas are inferred from it, and a member it lacks, which is left out.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "x-html": {
+                  "linkedData": {
+                    "jsonLD": true
+                  },
+                  "profile": {
+                    "nextFlight": {
+                      "member": "publicProfile"
+                    }
+                  },
+                  "liveStory": {
+                    "nextFlight": {
+                      "props": "LiveStory"
+                    }
+                  },
+                  "missing": {
+                    "nextFlight": {
+                      "member": "absent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

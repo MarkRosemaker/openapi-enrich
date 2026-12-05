@@ -15,7 +15,7 @@ func TestBuildResponse_JSON(t *testing.T) {
 		Body:       []byte(`{"id":1,"name":"Alice"}`),
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +49,7 @@ func TestBuildResponse_NoBody(t *testing.T) {
 		Body:       nil,
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -70,7 +70,7 @@ func TestBuildResponse_TextPlain(t *testing.T) {
 		Body:       []byte("Hello, World!"),
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,7 +96,7 @@ func TestBuildResponse_TextPlain_SameAsStatus(t *testing.T) {
 		Body:       []byte("OK"),
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -113,7 +113,7 @@ func TestBuildResponse_HTML(t *testing.T) {
 		Body:       []byte(`<html><body>hello</body></html>`),
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -134,7 +134,7 @@ func TestBuildResponse_UnknownStatus(t *testing.T) {
 		Headers:    http.Header{},
 	}
 
-	r, err := buildResponse(resp)
+	r, _, err := buildResponse(resp, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
