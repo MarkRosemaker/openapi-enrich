@@ -362,6 +362,156 @@
         }
       }
     },
+    "/channel": {
+      "get": {
+        "description": "A Next.js page whose x-html names the values it carries: its JSON-LD, a member and a client component's props of its flight payload, whose schemas are inferred from it, and a member it lacks, which is left out.",
+        "operationId": "ListChannel",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "linkedData": {
+                      "type": "array",
+                      "items": {
+                        "title": "ProfilePage",
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "const": "ProfilePage"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Ann"
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "name"
+                        ]
+                      }
+                    },
+                    "profile": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string",
+                          "example": "ann"
+                        },
+                        "subscriberCount": {
+                          "type": "integer",
+                          "example": 3
+                        },
+                        "activeStory": {
+                          "type": "object",
+                          "properties": {
+                            "lastSnapId": {
+                              "type": "string",
+                              "example": "s2"
+                            },
+                            "postedAtMs": {
+                              "type": "integer",
+                              "example": 1796406625417
+                            }
+                          },
+                          "required": [
+                            "lastSnapId",
+                            "postedAtMs"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "username",
+                        "subscriberCount",
+                        "activeStory"
+                      ]
+                    },
+                    "liveStory": {
+                      "type": "object",
+                      "properties": {
+                        "entry": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "s2"
+                            },
+                            "snaps": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "example": "image"
+                                  },
+                                  "id": {
+                                    "type": "string",
+                                    "example": "s1"
+                                  },
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "example": 10000
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "id"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "snaps"
+                          ]
+                        },
+                        "openAtSnapId": {
+                          "type": "null"
+                        }
+                      },
+                      "required": [
+                        "entry",
+                        "openAtSnapId"
+                      ]
+                    }
+                  }
+                },
+                "x-html": {
+                  "linkedData": {
+                    "jsonLD": true
+                  },
+                  "profile": {
+                    "nextFlight": {
+                      "member": "publicProfile"
+                    }
+                  },
+                  "liveStory": {
+                    "nextFlight": {
+                      "props": "LiveStory"
+                    }
+                  },
+                  "missing": {
+                    "nextFlight": {
+                      "member": "absent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/users": {
       "get": {
         "operationId": "ListUsers",
