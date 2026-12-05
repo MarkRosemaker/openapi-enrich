@@ -9,6 +9,7 @@ require (
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261205050413-6082c1327c73
 	github.com/MarkRosemaker/openapi-merge v0.0.0-20261205050412-d3835ed7af1d
 	github.com/ettle/strcase v0.2.0
+	github.com/go-api-libs/api v0.0.0-20261205082544-533957cbdfad
 	github.com/go-api-libs/types v0.0.0-20261204161426-6197b1a356ee
 )
 
@@ -20,5 +21,6 @@ require (
 	github.com/MarkRosemaker/yaml v0.0.0-20261204161450-c61f0496ce87 // indirect
 	github.com/MarkRosemaker/yaml2json v0.0.0-20261204161427-500b828157d3 // indirect
 	golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

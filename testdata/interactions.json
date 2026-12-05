@@ -771,5 +771,21 @@
 			},
 			"body": "<!DOCTYPE html><title>alice</title>"
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/profile",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "text/html; charset=utf-8"
+			},
+			"body": "<!DOCTYPE html><html><head><script type=\"application/ld+json\">{\"@type\":\"ProfilePage\",\"mainEntity\":{\"@type\":\"Person\",\"name\":\"Alice\"}}</script></head><body><script type=\"application/ld+json\">[{\"@type\":\"VideoObject\",\"name\":\"A walk\",\"uploadDate\":\"2026-12-01T10:00:00Z\"},{\"@type\":\"VideoObject\",\"name\":\"A swim\",\"duration\":\"PT1M\"}]</script></body></html>"
+		}
 	}
 ]

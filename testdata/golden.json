@@ -1355,6 +1355,91 @@
         },
         "security": []
       }
+    },
+    "/profile": {
+      "get": {
+        "operationId": "ListProfile",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "title": "ProfilePage",
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "const": "ProfilePage"
+                          },
+                          "mainEntity": {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "string",
+                                "example": "Person"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Alice"
+                              }
+                            },
+                            "required": [
+                              "@type",
+                              "name"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "mainEntity"
+                        ]
+                      },
+                      {
+                        "title": "VideoObject",
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "const": "VideoObject"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "A walk"
+                          },
+                          "uploadDate": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2026-12-01T10:00:00Z"
+                          },
+                          "duration": {
+                            "type": "string",
+                            "example": "PT1M"
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "name"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "x-json-ld": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
