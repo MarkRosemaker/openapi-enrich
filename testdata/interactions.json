@@ -803,5 +803,33 @@
 			},
 			"body": "<!DOCTYPE html><html><head><script type=\"application/ld+json\">{\"@type\":\"ProfilePage\",\"name\":\"Ann\"}</script></head><body><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"1:I[1,[],\\\"LiveStory\\\"]\\n2:{\\\"publicProfile\\\":{\\\"username\\\":\\\"ann\\\",\\\"\"])</script><script>self.__next_f.push([1,\"subscriberCount\\\":3,\\\"activeStory\\\":\\\"$3\\\"},\\\"children\\\":[[\\\"$\\\",\\\"$L1\"])</script><script>self.__next_f.push([1,\"\\\",null,{\\\"entry\\\":{\\\"id\\\":\\\"s2\\\",\\\"snaps\\\":[{\\\"kind\\\":\\\"image\\\",\\\"id\\\":\\\"s1\"])</script><script>self.__next_f.push([1,\"\\\",\\\"dwellMs\\\":10000},{\\\"kind\\\":\\\"video\\\",\\\"id\\\":\\\"s2\\\"}]},\\\"openAtSnapI\"])</script><script>self.__next_f.push([1,\"d\\\":\\\"$undefined\\\"}]]}\\n3:{\\\"lastSnapId\\\":\\\"s2\\\",\\\"postedAtMs\\\":179640\"])</script><script>self.__next_f.push([1,\"6625417}\\n\"])</script></body></html>"
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/problems/",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "text/html; charset=utf-8"
+			},
+			"body": {
+				"num_total": 2,
+				"pairs": [
+					{
+						"slug": "two-sum",
+						"paid_only": false
+					},
+					{
+						"slug": "add-two-numbers",
+						"paid_only": true
+					}
+				]
+			}
+		}
 	}
 ]
