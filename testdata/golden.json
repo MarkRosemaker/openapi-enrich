@@ -1590,6 +1590,58 @@
           }
         ]
       }
+    },
+    "/problems/": {
+      "get": {
+        "operationId": "ListProblems",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "num_total": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "pairs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slug": {
+                            "type": "string",
+                            "example": "two-sum"
+                          },
+                          "paid_only": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "slug",
+                          "paid_only"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "num_total",
+                    "pairs"
+                  ]
+                },
+                "x-json": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
