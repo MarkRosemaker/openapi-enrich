@@ -13,13 +13,13 @@ github.com/MarkRosemaker/json2yaml
 # github.com/MarkRosemaker/jsonutil v0.0.0-20261209150631-6517a100f848
 ## explicit; go 1.27
 github.com/MarkRosemaker/jsonutil
-# github.com/MarkRosemaker/openapi v0.0.0-20261209133355-24b8278f641f
+# github.com/MarkRosemaker/openapi v0.0.0-20261209230456-ca9f5a0a1d66
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi
-# github.com/MarkRosemaker/openapi-edit v0.0.0-20261209151404-d955852322a7
+# github.com/MarkRosemaker/openapi-edit v0.0.0-20261209230706-21b16db3edbd
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-edit
-# github.com/MarkRosemaker/openapi-merge v0.0.0-20261209135427-6f4d90db061a
+# github.com/MarkRosemaker/openapi-merge v0.0.0-20261209230710-6dd26c8f9cbb
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-merge
 # github.com/MarkRosemaker/ordmap v0.0.0-20261209150725-560194fd7e9d
@@ -34,14 +34,14 @@ github.com/MarkRosemaker/yaml2json
 # github.com/ettle/strcase v0.2.0
 ## explicit; go 1.12
 github.com/ettle/strcase
-# github.com/go-api-libs/api v0.0.0-20261209151121-c58209d1bc68
+# github.com/go-api-libs/api v0.0.0-20261209230545-3a29172011cb
 ## explicit; go 1.27
 github.com/go-api-libs/api/jsonld
 github.com/go-api-libs/api/nextflight
 # github.com/go-api-libs/types v0.0.0-20261209150618-07fd588e9b89
 ## explicit; go 1.27
 github.com/go-api-libs/types
-# golang.org/x/net v0.64.0
+# golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/html
 golang.org/x/net/html/atom
