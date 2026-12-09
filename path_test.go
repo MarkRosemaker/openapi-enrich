@@ -311,7 +311,7 @@ func TestNewParametricPath(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.urlPath, func(t *testing.T) {
-			got, _ := newParametricPath(tc.urlPath)
+			got := newParametricPath(tc.urlPath)
 			if got != tc.wantPath {
 				t.Errorf("got %q, want %q", got, tc.wantPath)
 			}
