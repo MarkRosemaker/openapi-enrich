@@ -415,6 +415,7 @@
                             },
                             "postedAtMs": {
                               "type": "integer",
+                              "format": "date-time-ms",
                               "example": 1796406625417
                             }
                           },
@@ -455,6 +456,7 @@
                                   },
                                   "dwellMs": {
                                     "type": "integer",
+                                    "format": "duration-ms",
                                     "example": 10000
                                   }
                                 },

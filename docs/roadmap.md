@@ -2,14 +2,18 @@
 
 Work not yet done. An entry is deleted once it is.
 
-## Times and durations in milliseconds
+## Times in seconds, and times as text
 
-openapi-codegen decodes an integer of format `date-time-ms` as a `time.Time`
-and one of format `duration-ms` as a `time.Duration`, but each such format is
-written by hand today, as for snapchat-unofficial's `postedAt`. An integer
-could earn one from what it is called and what it holds: `date-time-ms` where
-its name ends in `At`, `Time`, `Timestamp` or `Ms` and every value falls in
-the years a recording could hold, `duration-ms` where its name says it is a
-duration and the values are far below that. Either could also give an
-`x-go-name` without the `Ms`, which the Go type makes plain. A string that
-only ever holds such an integer is the same value, written as text.
+`date-time-ms` and `duration-ms` are inferred from an integer's name and value,
+but most recorded times are in seconds: LeetCode's `timestamp` and `endTime`,
+Yahoo Finance's `regularMarketTime` and `earningsTimestamp`. They need a format
+of their own in openapi and openapi-codegen first, which the same rules could
+then infer, with a range in seconds. A string that only ever holds such an
+integer is the same value, written as text.
+
+## Go names without the unit
+
+A field named `postedAtMs` of format `date-time-ms` is a `time.Time` in Go, so
+its `Ms` says nothing there. An `x-go-name` without it would read better, but
+must be the Go name openapi-codegen would make, initialisms and all, which
+enrich does not know.
