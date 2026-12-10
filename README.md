@@ -106,9 +106,13 @@ What it infers:
   declares, unless its name says it holds milliseconds: `date-time-ms` where
   it ends in `Ms`, `Millis` or `Milliseconds` and also says it is a time
   (`At`, `Date`, `Time`, `Timestamp`, `Ts`), as `firstTradeDateMilliseconds`,
-  and `duration-ms` where it says no time, as `dwellMs`. A name that ends in
-  a time word alone, as `postedAt` or `date`, takes `date-time-ms` only for a
-  value from 2000 to 2100 in milliseconds, which a time in seconds never is.
+  and `duration-ms` where it says no time, as `dwellMs`. One that ends in
+  `Sec`, `Secs` or `Seconds` and says it is a time is a `date-time`, which
+  openapi-codegen reads as unix seconds. A name that ends in a time word
+  alone, as `postedAt`, `timestamp` or `date`, takes `date-time-ms` for a
+  value from 2000 to 2100 in milliseconds and `date-time` for one in seconds,
+  or `date` where it ends in `Date` and the value is the midnight a day starts
+  at, as Yahoo Finance's `dividendDate`.
 - **Nulls and empty arrays** — a value only ever seen as `null` has the type
   `null`, and becomes nullable once it is seen with a real type
   (`["string", "null"]`). An array only ever seen empty is
