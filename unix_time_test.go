@@ -7,7 +7,7 @@ import (
 	"github.com/MarkRosemaker/openapi"
 )
 
-func TestMillisecondsFormat(t *testing.T) {
+func TestUnixTimeFormat(t *testing.T) {
 	t.Parallel()
 
 	for _, tc := range []struct {
@@ -20,9 +20,16 @@ func TestMillisecondsFormat(t *testing.T) {
 		{"postedAtMs", "1796406625417", openapi.FormatDateTimeMs},
 		{"firstTradeDateMilliseconds", "-252322200000", openapi.FormatDateTimeMs},
 		{"gmtOffSetMilliseconds", "-18000000", openapi.FormatDurationMs},
-		// seconds, recorded by leetcode and yahoo-finance, are no milliseconds
-		{"timestamp", "1796524200", ""},
-		{"regularMarketTime", "1795035600", ""},
+		// seconds, recorded by ibkr, leetcode and yahoo-finance, are a date-time
+		{"timestamp", "1796524200", openapi.FormatDateTime},
+		{"regularMarketTime", "1795035600", openapi.FormatDateTime},
+		{"endTime", "1796529600", openapi.FormatDateTime},
+		{"dividendDate", "1605484800", openapi.FormatDate},
+		{"expirationDate", "1799366400", openapi.FormatDate},
+		{"expirationDate", "1799366401", openapi.FormatDateTime},
+		{"date", "1484248053486", openapi.FormatDateTimeMs},
+		{"createdAtSeconds", "0", openapi.FormatDateTime},
+		{"estimated_wait_seconds", "0", ""},
 		// nor is what only says it is a time and holds no time
 		{"time", "18", ""},
 		{"created_at", "0", ""},
@@ -31,8 +38,8 @@ func TestMillisecondsFormat(t *testing.T) {
 		{"count", "1795619686000", ""},
 		{"duration", "446", ""},
 	} {
-		if got := millisecondsFormat(tc.key, tc.value); got != tc.want {
-			t.Errorf("millisecondsFormat(%q, %s) = %q, want %q", tc.key, tc.value, got, tc.want)
+		if got := unixTimeFormat(tc.key, tc.value); got != tc.want {
+			t.Errorf("unixTimeFormat(%q, %s) = %q, want %q", tc.key, tc.value, got, tc.want)
 		}
 	}
 }
