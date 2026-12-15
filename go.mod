@@ -9,7 +9,7 @@ require (
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261214170703-7aaa1718056e
 	github.com/MarkRosemaker/openapi-merge v0.0.0-20261214170701-ea92f52d5929
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20261215012401-2bcf416e5c87
+	github.com/go-api-libs/api v0.0.0-20261215110713-e60bf29cb59f
 	github.com/go-api-libs/types v0.0.0-20261210170348-de58b310453c
 )
 
