@@ -3,23 +3,23 @@ module github.com/MarkRosemaker/openapi-enrich
 go 1.27
 
 require (
-	github.com/MarkRosemaker/cassette v0.0.0-20261215230259-2abe8742e119
-	github.com/MarkRosemaker/errpath v0.0.0-20261215230224-05b15abf00ac
-	github.com/MarkRosemaker/openapi v0.0.0-20261215230334-cbe14f58311c
-	github.com/MarkRosemaker/openapi-edit v0.0.0-20261215230457-f7c793f4e2c6
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261215230457-de12b3b46553
+	github.com/MarkRosemaker/cassette v0.0.0-20261216170525-7a572241d4fd
+	github.com/MarkRosemaker/errpath v0.0.0-20261216170439-901398d85032
+	github.com/MarkRosemaker/openapi v0.0.0-20261216170610-eead11557201
+	github.com/MarkRosemaker/openapi-edit v0.0.0-20261216170722-fa4f723eefd3
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261216170721-5b958449ab92
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20261216110245-632c80e3c159
-	github.com/go-api-libs/types v0.0.0-20261210170348-de58b310453c
+	github.com/go-api-libs/api v0.0.0-20261216170627-b13b5fee5ca5
+	github.com/go-api-libs/types v0.0.0-20261216170440-824a1e58936d
 )
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
-	github.com/MarkRosemaker/json2yaml v0.0.0-20261215230224-295d7f26bea0 // indirect
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261215230226-a90b4acee497 // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261215230242-17778f4cf1e4 // indirect
-	github.com/MarkRosemaker/yaml v0.0.0-20261215230253-dab913dfe753 // indirect
-	github.com/MarkRosemaker/yaml2json v0.0.0-20261215230224-016c7fa43242 // indirect
+	github.com/MarkRosemaker/json2yaml v0.0.0-20261216170439-dc28c34ad9ab // indirect
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261216170441-1ddff98352bd // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261216170508-88f86f295734 // indirect
+	github.com/MarkRosemaker/yaml v0.0.0-20261216170518-38bd8a9eb637 // indirect
+	github.com/MarkRosemaker/yaml2json v0.0.0-20261216170440-88a6d81891a4 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
