@@ -3,23 +3,23 @@ module github.com/MarkRosemaker/openapi-enrich
 go 1.27
 
 require (
-	github.com/MarkRosemaker/cassette v0.0.0-20261216203559-f2ce6ba047e2
-	github.com/MarkRosemaker/errpath v0.0.0-20261216203529-e2c725e44b79
-	github.com/MarkRosemaker/openapi v0.0.0-20261216203816-5a45f0436267
-	github.com/MarkRosemaker/openapi-edit v0.0.0-20261216203945-d360eeb72d1f
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261216203944-4a0a67201fae
+	github.com/MarkRosemaker/cassette v0.0.0-20261218120052-f35cb9bea721
+	github.com/MarkRosemaker/errpath v0.0.0-20261218115845-331e5e124b77
+	github.com/MarkRosemaker/openapi v0.0.0-20261218120440-a79bf9ddc3a0
+	github.com/MarkRosemaker/openapi-edit v0.0.0-20261218120618-8318a84e2223
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261218120622-55abb95c9c3f
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20261216203733-e4238cd6f7a3
+	github.com/go-api-libs/api v0.0.0-20261218120447-08e637c3557a
 	github.com/go-api-libs/types v0.0.0-20261216170440-824a1e58936d
 )
 
 require (
 	cloud.google.com/go v0.123.0 // indirect
-	github.com/MarkRosemaker/json2yaml v0.0.0-20261216203518-280c0ae5fec1 // indirect
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261216203518-a622e506b0b0 // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261216203633-a7ed5c635128 // indirect
-	github.com/MarkRosemaker/yaml v0.0.0-20261216203554-288994d58b4b // indirect
-	github.com/MarkRosemaker/yaml2json v0.0.0-20261216203518-b80f2bfb49a3 // indirect
+	github.com/MarkRosemaker/json2yaml v0.0.0-20261218115845-e3907ac731c3 // indirect
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261218115851-66e09bc2d0bd // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261218120045-62145bc8f1fa // indirect
+	github.com/MarkRosemaker/yaml v0.0.0-20261218120048-dd09415587f6 // indirect
+	github.com/MarkRosemaker/yaml2json v0.0.0-20261218115838-da2cf3955ab5 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
