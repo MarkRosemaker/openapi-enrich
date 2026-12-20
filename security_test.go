@@ -328,3 +328,31 @@ func TestEnrich_DeclaredAPIKey(t *testing.T) {
 		})
 	}
 }
+
+func TestEnrich_DeclaredAPIKeysTogether(t *testing.T) {
+	// A request that carries two keys meets the one requirement that lists both, and adds no requirement of either
+	// alone.
+	both := openapi.SecurityRequirement{"api_key": {}, "secret": {}}
+	doc := docWithOps(&openapi.Operation{})
+	doc.Security = openapi.SecurityRequirements{both}
+	doc.Components.SecuritySchemes = openapi.SecuritySchemes{}
+
+	for name, header := range map[openapi.SecuritySchemeName]string{"api_key": "X-Api-Key", "secret": "X-Api-Secret"} {
+		doc.Components.SecuritySchemes.Set(name, &openapi.SecuritySchemeRef{Value: &openapi.SecurityScheme{
+			Type: openapi.SecuritySchemeTypeAPIKey, In: openapi.SecuritySchemeInHeader, Name: header,
+		}})
+	}
+
+	req := cassette.Request{
+		Method: http.MethodGet, URL: url.URL{Scheme: "https", Host: "api.example.com", Path: "/a"},
+		Headers: http.Header{"X-Api-Key": {"****"}, "X-Api-Secret": {"****"}},
+	}
+
+	if err := Enrich(doc, cassette.Interactions{{Request: req, Response: cassette.Response{StatusCode: http.StatusNoContent}}}); err != nil {
+		t.Fatal(err)
+	}
+
+	if got := effectiveSecurity(doc, doc.Paths["/a"].Get, false); !sameRequirements(got, openapi.SecurityRequirements{both}) {
+		t.Errorf("security is %v, want %v", got, both)
+	}
+}
