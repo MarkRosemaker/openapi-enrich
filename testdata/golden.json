@@ -924,6 +924,20 @@
                 "example": "a"
               }
             }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "date",
+                "example": "2023-07-01"
+              }
+            }
           }
         ],
         "responses": {

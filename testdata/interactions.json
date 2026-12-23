@@ -173,6 +173,15 @@
 	{
 		"request": {
 			"method": "GET",
+			"url": "https://api.example.com/v1/items?range=2023-07-01&range=2023-08-31"
+		},
+		"response": {
+			"statusCode": 200
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
 			"url": "https://api.example.com/v1/search?q=hello",
 			"header": {
 				"Authorization": "Bearer tok1"
