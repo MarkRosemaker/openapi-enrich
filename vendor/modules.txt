@@ -1,40 +1,40 @@
 # cloud.google.com/go v0.123.0
 ## explicit; go 1.24.0
 cloud.google.com/go/civil
-# github.com/MarkRosemaker/cassette v0.0.0-20261223153739-259a04e4dc1d
+# github.com/MarkRosemaker/cassette v0.0.0-20261223185044-c966361d5f9b
 ## explicit; go 1.27
 github.com/MarkRosemaker/cassette
-# github.com/MarkRosemaker/errpath v0.0.0-20261222230438-b19682b21934
+# github.com/MarkRosemaker/errpath v0.0.0-20261223185035-bd19d3d942bb
 ## explicit; go 1.26
 github.com/MarkRosemaker/errpath
-# github.com/MarkRosemaker/json2yaml v0.0.0-20261222230451-5a37174607c4
+# github.com/MarkRosemaker/json2yaml v0.0.0-20261223185035-b70de8d93a09
 ## explicit; go 1.27
 github.com/MarkRosemaker/json2yaml
-# github.com/MarkRosemaker/jsonutil v0.0.0-20261223153613-1e9f1d69529c
+# github.com/MarkRosemaker/jsonutil v0.0.0-20261223185035-1d6e21960f44
 ## explicit; go 1.27
 github.com/MarkRosemaker/jsonutil
-# github.com/MarkRosemaker/openapi v0.0.0-20261223153836-fe0a72673ea9
+# github.com/MarkRosemaker/openapi v0.0.0-20261223185055-95abb3d0bced
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi
-# github.com/MarkRosemaker/openapi-edit v0.0.0-20261223154238-6ae3a8517111
+# github.com/MarkRosemaker/openapi-edit v0.0.0-20261223185105-5bc5c5eb2095
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-edit
-# github.com/MarkRosemaker/openapi-merge v0.0.0-20261223154049-b500f0993d21
+# github.com/MarkRosemaker/openapi-merge v0.0.0-20261223185104-d321344ba198
 ## explicit; go 1.27
 github.com/MarkRosemaker/openapi-merge
-# github.com/MarkRosemaker/ordmap v0.0.0-20261222230633-b151a96bfe5e
+# github.com/MarkRosemaker/ordmap v0.0.0-20261223185044-53c7eea95a7d
 ## explicit; go 1.27
 github.com/MarkRosemaker/ordmap
-# github.com/MarkRosemaker/yaml v0.0.0-20261222230824-b216758d6f81
+# github.com/MarkRosemaker/yaml v0.0.0-20261223185045-0247d876a627
 ## explicit; go 1.27
 github.com/MarkRosemaker/yaml
-# github.com/MarkRosemaker/yaml2json v0.0.0-20261222230451-657e8ffa21c8
+# github.com/MarkRosemaker/yaml2json v0.0.0-20261223185035-fd9dd4be2411
 ## explicit; go 1.27
 github.com/MarkRosemaker/yaml2json
 # github.com/ettle/strcase v0.2.0
 ## explicit; go 1.12
 github.com/ettle/strcase
-# github.com/go-api-libs/api v0.0.0-20261223154038-76a9d046af06
+# github.com/go-api-libs/api v0.0.0-20261223185053-f44e7f5111de
 ## explicit; go 1.27
 github.com/go-api-libs/api/jsonld
 github.com/go-api-libs/api/nextflight
