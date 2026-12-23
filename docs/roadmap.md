@@ -2,12 +2,6 @@
 
 Work not yet done. An entry is deleted once it is.
 
-## Times as text
-
-A string that only ever holds a time in unix seconds or milliseconds, as
-`"1795035600"`, is the same value as the integer, written as text. It could take
-the same format, once openapi-codegen reads it from a string.
-
 ## Go names without the unit
 
 A field named `postedAtMs` of format `date-time-ms` is a `time.Time` in Go, so

@@ -1,6 +1,7 @@
 package enrich
 
 import (
+	"encoding/json/jsontext"
 	"slices"
 	"testing"
 
@@ -40,6 +41,31 @@ func TestUnixTimeFormat(t *testing.T) {
 	} {
 		if got := unixTimeFormat(tc.key, tc.value); got != tc.want {
 			t.Errorf("unixTimeFormat(%q, %s) = %q, want %q", tc.key, tc.value, got, tc.want)
+		}
+	}
+}
+
+func TestUnixTextFormat(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		key, example string // the example as JSON
+		want         openapi.Format
+	}{
+		{"regularMarketTime", `"1795035600"`, openapi.FormatDateTimeS},
+		{"timestamp", `"1795619686000"`, openapi.FormatDateTimeMs},
+		{"postedAtMs", `"1796406625417"`, openapi.FormatDateTimeMs},
+		// a day or a duration as text has no format, and what is no integer is no time
+		{"dividendDate", `"1605484800"`, ""},
+		{"timeout_ms", `"30000"`, ""},
+		{"createdAtMs", `"yesterday"`, ""},
+		{"createdAtMs", `""`, ""},
+		{"endTime", `"18"`, ""},
+		{"id", `"1795035600"`, ""},
+		{"endTime", ``, ""}, // masked: no example
+	} {
+		if got := unixTextFormat(tc.key, jsontext.Value(tc.example)); got != tc.want {
+			t.Errorf("unixTextFormat(%q, %s) = %q, want %q", tc.key, tc.example, got, tc.want)
 		}
 	}
 }

@@ -82,6 +82,23 @@ func TestNewSchemaFromJSON_Object(t *testing.T) {
 	}
 }
 
+func TestNewSchemaFromJSON_UnixTimeAsText(t *testing.T) {
+	s, err := newSchemaFromJSON([]byte(`{"postedAt":"1795035600","editedAtMs":"1795035600123","seenAt":"2026-11-23T20:15:14Z"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for key, want := range map[string]openapi.Format{
+		"postedAt":   openapi.FormatDateTimeS,
+		"editedAtMs": openapi.FormatDateTimeMs,
+		"seenAt":     openapi.FormatDateTime, // RFC 3339 keeps its format
+	} {
+		if got := s.Properties[key].Format; got != want {
+			t.Errorf("%s: got %q, want %q", key, got, want)
+		}
+	}
+}
+
 func TestNewSchemaFromJSON_Array(t *testing.T) {
 	s, err := newSchemaFromJSON([]byte(`[1,2,3]`))
 	if err != nil {
