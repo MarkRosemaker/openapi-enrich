@@ -831,5 +831,41 @@
 				]
 			}
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/query?function=GLOBAL_QUOTE&symbol=IBM",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json"
+			},
+			"body": {
+				"price": "280.7600"
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/query?function=OVERVIEW&symbol=IBM",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json"
+			},
+			"body": {
+				"name": "International Business Machines"
+			}
+		}
 	}
 ]

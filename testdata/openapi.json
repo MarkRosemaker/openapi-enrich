@@ -265,6 +265,16 @@
         }
       ]
     },
+    "/query?function=GLOBAL_QUOTE": {
+      "get": {
+        "description": "One of the operations an API tells apart by a query parameter, as Alpha Vantage's /query does by function: a call with another function gets a path of its own, named after it, and neither declares the parameter.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/channel": {
       "get": {
         "description": "A Next.js page whose x-html names the values it carries: its JSON-LD, a member and a client component's props of its flight payload, whose schemas are inferred from it, and a member it lacks, which is left out.",

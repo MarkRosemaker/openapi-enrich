@@ -362,6 +362,48 @@
         }
       }
     },
+    "/query?function=GLOBAL_QUOTE": {
+      "get": {
+        "description": "One of the operations an API tells apart by a query parameter, as Alpha Vantage's /query does by function: a call with another function gets a path of its own, named after it, and neither declares the parameter.",
+        "operationId": "GetGlobalQuote",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "IBM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "price": {
+                      "type": "string",
+                      "example": "280.7600"
+                    }
+                  },
+                  "required": [
+                    "price"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/channel": {
       "get": {
         "description": "A Next.js page whose x-html names the values it carries: its JSON-LD, a member and a client component's props of its flight payload, whose schemas are inferred from it, and a member it lacks, which is left out.",
@@ -1634,6 +1676,47 @@
                   ]
                 },
                 "x-json": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/query?function=OVERVIEW": {
+      "get": {
+        "operationId": "GetOverview",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "IBM"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "International Business Machines"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
               }
             }
           }
