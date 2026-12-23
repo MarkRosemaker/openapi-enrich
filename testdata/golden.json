@@ -364,7 +364,7 @@
     },
     "/query?function=GLOBAL_QUOTE": {
       "get": {
-        "description": "One of the operations an API tells apart by a query parameter, as Alpha Vantage's /query does by function: a call with another function gets a path of its own, named after it, and neither declares the parameter.",
+        "description": "One of the operations an API tells apart by a query parameter, as Alpha Vantage's /query does by function: a call with another function gets a path of its own, named after it, and neither declares the parameter. A call refused with the document's x-refusal, a Notice, adds nothing to the response.",
         "operationId": "GetGlobalQuote",
         "parameters": [
           {
@@ -1807,6 +1807,18 @@
   },
   "components": {
     "schemas": {
+      "Notice": {
+        "description": "The document's x-refusal: what an API such as Alpha Vantage answers with 200 OK in place of the data when it refuses a call.",
+        "type": "object",
+        "properties": {
+          "Information": {
+            "type": "string"
+          },
+          "Note": {
+            "type": "string"
+          }
+        }
+      },
       "Block": {
         "oneOf": [
           {
@@ -1888,5 +1900,8 @@
         "scheme": "basic"
       }
     }
+  },
+  "x-refusal": {
+    "$ref": "#/components/schemas/Notice"
   }
 }

@@ -862,6 +862,24 @@
 	{
 		"request": {
 			"method": "GET",
+			"url": "https://api.example.com/v1/query?function=GLOBAL_QUOTE&symbol=MSFT",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json"
+			},
+			"body": {
+				"Information": "The daily limit is reached."
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
 			"url": "https://api.example.com/v1/query?function=OVERVIEW&symbol=IBM",
 			"header": {
 				"Authorization": "Bearer tok1"
