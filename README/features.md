@@ -7,7 +7,8 @@ What it infers:
 - **Operations** — one per unique method + path, with an inferred `operationId`
   (e.g. `GET /users` → `ListUsers`, `GET /users/{id}` → `GetUserByID`).
 - **Query parameters** — schema inferred from values; comma-separated values
-  become non-exploded arrays.
+  become non-exploded arrays, and a parameter given more than once, as
+  Alpha Vantage's `RANGE=2023-07-01&RANGE=2023-08-31`, an exploded one.
 - **Request headers** — `Authorization` creates an HTTP security scheme;
   `x-*` and other custom headers become header parameters.
 - **Security** — an operation only called without `Authorization` gets
