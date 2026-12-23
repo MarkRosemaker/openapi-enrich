@@ -1727,6 +1727,68 @@
           }
         ]
       }
+    },
+    "/series": {
+      "get": {
+        "operationId": "ListSeries",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "daily": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "close": {
+                            "type": "string",
+                            "example": "280.7600"
+                          },
+                          "volume": {
+                            "type": "string",
+                            "example": "5243433"
+                          }
+                        },
+                        "required": [
+                          "close"
+                        ]
+                      }
+                    },
+                    "intraday": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "close": {
+                            "type": "string",
+                            "example": "280.7000"
+                          }
+                        },
+                        "required": [
+                          "close"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "daily",
+                    "intraday"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {

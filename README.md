@@ -99,6 +99,10 @@ What it infers:
   marked `xml.attribute`, its child elements properties, and a child element
   that repeats a list. Every value is a string, as XML has no numbers: a code
   such as `0123` keeps its leading zero.
+- **Maps** — an object whose every key is a number, as `{"0": …, "1": …}`, or
+  a day or a time, as a series keyed by date (Alpha Vantage's
+  `{"2026-12-22": …}`, `{"2026-12-22 19:55:00": …}`), is a map: its values
+  meet in one `additionalProperties` schema, however many entries it holds.
 - **Arrays of objects** — the elements of a recorded array of objects meet the
   specification one by one, so in a list of mixed variants, such as Notion's
   blocks, each reaches the variant of a union it matches rather than all of them

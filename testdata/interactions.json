@@ -867,5 +867,39 @@
 				"name": "International Business Machines"
 			}
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.example.com/v1/series",
+			"header": {
+				"Authorization": "Bearer tok1"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json"
+			},
+			"body": {
+				"daily": {
+					"2026-12-22": {
+						"close": "280.7600"
+					},
+					"2026-12-21": {
+						"close": "281.4400",
+						"volume": "5243433"
+					}
+				},
+				"intraday": {
+					"2026-12-22 19:55:00": {
+						"close": "280.7000"
+					},
+					"2026-12-22 19:50": {
+						"close": "280.6500"
+					}
+				}
+			}
+		}
 	}
 ]
