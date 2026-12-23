@@ -29,6 +29,9 @@ func TestInferOperationID(t *testing.T) {
 		{http.MethodGet, "/companyfacts/CIK{cik}.json", "ListCompanyfactsCikCikJSON"},
 		{http.MethodGet, "/@{user}", "GetUser"}, // a profile by its handle
 		{http.MethodGet, "/channels/@{handle}/videos", "ListChannelsHandleVideos"},
+		{http.MethodGet, "/query?function=TIME_SERIES_DAILY", "GetTimeSeriesDaily"}, // one of the operations at /query
+		{http.MethodGet, "/query?function=SMA", "GetSma"},
+		{http.MethodPost, "/?Action=RunInstances", "PostRunInstances"},
 	}
 
 	for _, tc := range tests {
