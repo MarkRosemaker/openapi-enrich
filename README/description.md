@@ -6,17 +6,10 @@ logo:
     width: 500
 ---
 
-<div align="center" id=badges>
-
-![Code Coverage](https://img.shields.io/badge/coverage-72.4%25-yellowgreen)
-
-</div>
-
-
-
-
-
 `openapi-enrich` enriches an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0)
 document from observed HTTP traffic. Feed it a document and a set of recorded
 request/response pairs, and it adds the paths, operations, parameters, request
 bodies, and response schemas it can infer from them.
+
+It is a command that makes the calls for you and records them, and a Go package for
+traffic you have already.

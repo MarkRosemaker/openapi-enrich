@@ -1,10 +1,40 @@
 package enrich
 
 import (
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/MarkRosemaker/openapi"
 )
+
+// An example is JSON whatever the characters: Go quotes these its own way, and the document could not be written.
+func TestExamples_OddCharacters(t *testing.T) {
+	const flag = "\U0001F3F4\U000E0067\U000E0062\U000E0065\U000E006E\U000E0067\U000E007F" // of England
+
+	for _, v := range []string{flag, "\x7f", "\v"} {
+		body, err := json.Marshal(v)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		fromJSON, err := newSchemaFromJSON(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		param, err := scalarSchema(v)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		for name, s := range map[string]*openapi.Schema{"a body": fromJSON, "a parameter": param} {
+			var got string
+			if err := json.Unmarshal(s.Example, &got); err != nil || got != v {
+				t.Errorf("%q in %s: example %s, %v", v, name, s.Example, err)
+			}
+		}
+	}
+}
 
 func TestNewSchemaFromJSON(t *testing.T) {
 	tests := []struct {

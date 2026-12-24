@@ -1,13 +1,42 @@
+### The command
+
 ```bash
 go get -tool github.com/MarkRosemaker/openapi-enrich/cmd/openapi-enrich
+mkdir api
 ```
 
-or
+List the calls to make in `api/interactions.json`:
+
+```json
+[
+	{"request": {"method": "GET", "url": "https://api.example.com/users"}},
+	{"request": {"method": "GET", "url": "https://api.example.com/users/1"}}
+]
+```
+
+Then run it:
+
+```bash
+go tool openapi-enrich
+```
+
+It makes every call that has no response yet, writes the responses into the same file, and
+writes what they show into `api/openapi.json`. To learn more of the API, add calls and run it
+again: what is recorded is not called again. Without a file, it writes one with an empty call
+to fill in.
+
+| Flag | |
+|---|---|
+| `-spec` | the specification, if not `api/openapi.json` |
+| `-ia` | the calls, if not `api/interactions.json` |
+| `-auth` | the `Authorization` header to send, such as `"Bearer …"`, which is masked in the file |
+| `-trim-examples` | the number of elements to keep of each list in a recorded response |
+
+### The package
 
 ```bash
 go get github.com/MarkRosemaker/openapi-enrich
 ```
-
 
 ```go
 import (
