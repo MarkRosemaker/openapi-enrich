@@ -378,7 +378,9 @@ func TestRelativePath(t *testing.T) {
 		{"https://api.example.com/v1/users", "https://api.example.com/v1", "/users"},
 		{"https://api.example.com/users", "https://api.example.com", "/users"},
 		{"https://api.example.com/", "https://api.example.com", "/"},
-		{"https://api.example.com/users", "://bad-url", "/users"}, // bad server URL falls back
+		{"https://api.example.com/v1", "https://api.example.com/v1/", "/"},
+		{"https://api.example.com/v10/users", "https://api.example.com/v1", "/v10/users"}, // not under /v1
+		{"https://api.example.com/users", "://bad-url", "/users"},                         // bad server URL falls back
 	}
 	for _, tc := range tests {
 		reqURL, _ := url.Parse(tc.reqPath)

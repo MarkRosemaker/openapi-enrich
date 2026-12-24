@@ -72,6 +72,46 @@ func firstDifference(got, want []byte) (string, bool) {
 	return fmt.Sprintf("has %d lines, got %d", len(wantLines), len(gotLines)), false
 }
 
+// A parameter written by hand with content rather than a schema stays as it is.
+func TestEnrich_ParameterWithContent(t *testing.T) {
+	t.Parallel()
+
+	const (
+		start  = `{"openapi":"3.1.0","info":{"title":"t","version":"1"},"servers":[{"url":"https://api.example.com"}],"paths":{"/a":{"get":{`
+		param  = `{"name":"filter","in":"query","content":{"application/json":{"schema":{"type":"object"}}}}`
+		result = `"responses":{"200":{"description":"OK"}}}}}`
+	)
+
+	for name, spec := range map[string]string{
+		"operation": start + `"parameters":[` + param + `],` + result + `}`,
+		"component": start + result + `,"components":{"parameters":{"Filter":` + param + `}}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			doc, err := openapi.LoadFromDataJSON([]byte(spec))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if err := enrich.Enrich(doc, cassette.Interactions{{
+				Request: cassette.Request{
+					Method: http.MethodGet, Headers: http.Header{},
+					URL: url.URL{Scheme: "https", Host: "api.example.com", Path: "/a", RawQuery: "filter=%7B%7D"},
+				},
+				Response: cassette.Response{StatusCode: http.StatusOK, Headers: http.Header{}},
+			}}); err != nil {
+				t.Fatal(err)
+			}
+
+			params := doc.Paths["/a"].Get.Parameters
+			if len(params) != 1 || params[0].Value.Schema != nil || len(params[0].Value.Content) != 1 {
+				t.Fatalf("got %d parameters, want the one with its content", len(params))
+			}
+		})
+	}
+}
+
 func TestEnrich_Empty(t *testing.T) {
 	t.Parallel()
 

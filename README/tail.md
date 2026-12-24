@@ -1,8 +1,8 @@
 ## Design
 
-- **No I/O** — the caller loads and saves the spec.
+- **No I/O** in the package — the caller loads and saves the spec; the command does it for you.
 - **No flatten/tidy/sort** — use separate libraries for those.
-- **Own interaction types** — no dependency on a specific HTTP recording format.
+- **One recording format** — the interactions of [cassette](https://github.com/MarkRosemaker/cassette).
 
 The result of enrichment is deliberately raw: inline schemas, unsorted, unpolished.
 Turning that into something pleasant to read or generate from is the job of the
