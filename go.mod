@@ -3,13 +3,13 @@ module github.com/MarkRosemaker/openapi-enrich
 go 1.27
 
 require (
-	github.com/MarkRosemaker/cassette v0.0.0-20261224224912-c3231cd0cbd9
+	github.com/MarkRosemaker/cassette v0.0.0-20261225112756-f22b98ad9d3f
 	github.com/MarkRosemaker/errpath v0.0.0-20261224224900-48d5d7e17bd8
 	github.com/MarkRosemaker/openapi v0.0.0-20261224224941-081ebe676c3d
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261224225156-85fdedc4adb8
 	github.com/MarkRosemaker/openapi-merge v0.0.0-20261224225156-06ed4fcb7170
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20261224224920-337fed672455
+	github.com/go-api-libs/api v0.0.0-20261225112837-7e79108ceb56
 	github.com/go-api-libs/types v0.0.0-20261224224900-913097d6a413
 )
 
