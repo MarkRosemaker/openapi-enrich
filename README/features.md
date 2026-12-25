@@ -103,5 +103,6 @@ The traffic is read as interactions of
 [cassette](https://github.com/MarkRosemaker/cassette), which records and replays
 HTTP calls: `cassette.Replay(ias, cassette.RecordMisses(nil))` records a
 client's calls, with credentials masked before anything is written. The CLI
-records through it too, and cuts long arrays in response bodies down to a few
-representative elements with `-trim-examples`.
+records through it too, and with `-trim-examples` writes long arrays in response
+bodies cut down to a few representative elements, once it has learned from them
+whole.
