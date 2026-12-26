@@ -9,6 +9,10 @@ What it infers:
 - **Query parameters** — schema inferred from values; comma-separated values
   become non-exploded arrays, and a parameter given more than once, as
   Alpha Vantage's `RANGE=2023-07-01&RANGE=2023-08-31`, an exploded one.
+  Digits are an integer only as an integer is written back: `+966551234567`
+  and `01001234567` stay strings, since an integer would lose the `+` or the
+  `0`. A parameter, query or header, that the document declares a string
+  takes any value as a string, digits too.
 - **Request headers** — `Authorization` creates an HTTP security scheme;
   `x-*` and other custom headers become header parameters.
 - **Security** — an operation only called without `Authorization` gets
