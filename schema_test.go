@@ -202,11 +202,12 @@ func TestNewSchemaFromJSON_TupleArray(t *testing.T) {
 
 // TestNewSchemaFromJSON_TupleArray_NoPartialMutation covers a tuple whose
 // first two elements merge successfully with each other (integer widening to
-// number) before the third breaks the merge attempt outright: the abandoned
-// attempt must not leave its partial work behind on the first position, since
-// prefixItems then falls back to every element exactly as it was decoded.
+// number) before the third, a boolean, breaks the merge attempt outright: the
+// abandoned attempt must not leave its partial work behind on the first
+// position, since prefixItems then falls back to every element exactly as it
+// was decoded.
 func TestNewSchemaFromJSON_TupleArray_NoPartialMutation(t *testing.T) {
-	s, err := newSchemaFromJSON([]byte(`[5, 5.5, "x"]`))
+	s, err := newSchemaFromJSON([]byte(`[5, 5.5, true]`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -226,7 +227,7 @@ func TestNewSchemaFromJSON_TupleArray_NoPartialMutation(t *testing.T) {
 		t.Errorf("prefixItems[1] type: got %q, want %q", got, want)
 	}
 
-	if got, want := s.PrefixItems[2].Type, openapi.TypeString; got != want {
+	if got, want := s.PrefixItems[2].Type, openapi.TypeBoolean; got != want {
 		t.Errorf("prefixItems[2] type: got %q, want %q", got, want)
 	}
 }
