@@ -12,8 +12,8 @@ github.com/MarkRosemaker/openapi v0.0.0-20261225200151-8625f2a93c67 h1:Az0dnM0OW
 github.com/MarkRosemaker/openapi v0.0.0-20261225200151-8625f2a93c67/go.mod h1:eW8fJIUfTyAgw3hjK4Vvt4cYv+j6+CqPAoVFJfpug0U=
 github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3 h1:DQLGObQKksaZQYWB7FHbD6zdxqjQR7IPvz7EShdwVVw=
 github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3/go.mod h1:aiIHIBNP/ACXIb5Q8wIxtG961iHuleSSVhL2vH3RKMg=
-github.com/MarkRosemaker/openapi-merge v0.0.0-20261225200441-77146d995fab h1:XhI9Npd1ZqDHAeDcx99uWbHi6vs6wx5kqUND45TihOY=
-github.com/MarkRosemaker/openapi-merge v0.0.0-20261225200441-77146d995fab/go.mod h1:2PnHq3BnJMhsDLXMYwau7pjxmuIx57szTF3tQusp9gg=
+github.com/MarkRosemaker/openapi-merge v0.0.0-20261226104529-091b23a7f0fa h1:7bLjHvHE46pvSWkwDak1WBKBoTfcAYULtzWBysaEjmQ=
+github.com/MarkRosemaker/openapi-merge v0.0.0-20261226104529-091b23a7f0fa/go.mod h1:2PnHq3BnJMhsDLXMYwau7pjxmuIx57szTF3tQusp9gg=
 github.com/MarkRosemaker/ordmap v0.0.0-20261225195847-e4f9f0e8393b h1:oEacXuwNf4N3tx9cAt/JeuFPtCLK+klOYZbkGWQp8LY=
 github.com/MarkRosemaker/ordmap v0.0.0-20261225195847-e4f9f0e8393b/go.mod h1:E/LorlVbTiKoRYP6aoucF7g55dXZ82lDq0a9mavxNrg=
 github.com/MarkRosemaker/yaml v0.0.0-20261225195930-8cb7071901cd h1:iAAGMKdy32MaN7Wkd6/7/NlrlgVQ2czdTArlDdK9qk4=

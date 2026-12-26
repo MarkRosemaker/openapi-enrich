@@ -7,7 +7,7 @@ require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261225195727-1976e46591ac
 	github.com/MarkRosemaker/openapi v0.0.0-20261225200151-8625f2a93c67
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261225200441-77146d995fab
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261226104529-091b23a7f0fa
 	github.com/ettle/strcase v0.2.0
 	github.com/go-api-libs/api v0.0.0-20261226005346-f0e45007ef9b
 	github.com/go-api-libs/types v0.0.0-20261225195729-b828d112b072
