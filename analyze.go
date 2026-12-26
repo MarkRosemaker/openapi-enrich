@@ -474,23 +474,26 @@ func findParam(piParams, opParams openapi.ParameterList, name string, in openapi
 	return nil
 }
 
-// readAsDeclared retypes what incoming inferred an integer as a string, where
-// the declared schema says string: digits are only evidence for an integer
-// while nothing says otherwise. A comma list does the same for its items.
+// readAsDeclared reads the value sent as text the way the declared schema
+// says, where the text does not contradict it. Any text is a string, so a
+// parameter declared a string takes digits, true or a comma list as one; an
+// array declared of strings takes any items. Text a declared integer cannot
+// hold, such as abc, is left to fail the merge.
 func readAsDeclared(declared *openapi.Schema, incoming *openapi.Parameter, text string) error {
 	got := incoming.Schema
 	want := deref(declared)
 
 	switch {
-	case want.Type == openapi.TypeString && got.Type == openapi.TypeInteger:
+	case want.Type == openapi.TypeString && got.Type != openapi.TypeString:
 		s, err := newSchemaFromJSON(quote(text))
 		if err != nil {
 			return err
 		}
 
 		incoming.Schema = s
+		incoming.Explode = nil // a comma list read as one string
 	case want.Type == openapi.TypeArray && want.Items != nil && deref(want.Items).Type == openapi.TypeString &&
-		got.Type == openapi.TypeArray && got.Items != nil && deref(got.Items).Type == openapi.TypeInteger:
+		got.Type == openapi.TypeArray && got.Items != nil && deref(got.Items).Type != openapi.TypeString:
 		got.Items = &openapi.Schema{Type: openapi.TypeString}
 	}
 

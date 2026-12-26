@@ -14,6 +14,17 @@ import (
 func enrichOne(t *testing.T, spec, query string, header http.Header) *openapi.Operation {
 	t.Helper()
 
+	doc, err := enrichGet(t, spec, query, header)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return doc.Paths["/a"].Get
+}
+
+func enrichGet(t *testing.T, spec, query string, header http.Header) (*openapi.Document, error) {
+	t.Helper()
+
 	doc, err := openapi.LoadFromDataJSON([]byte(spec))
 	if err != nil {
 		t.Fatal(err)
@@ -23,17 +34,13 @@ func enrichOne(t *testing.T, spec, query string, header http.Header) *openapi.Op
 		header = http.Header{}
 	}
 
-	if err := enrich.Enrich(doc, cassette.Interactions{{
+	return doc, enrich.Enrich(doc, cassette.Interactions{{
 		Request: cassette.Request{
 			Method: http.MethodGet, Headers: header,
 			URL: url.URL{Scheme: "https", Host: "api.example.com", Path: "/a", RawQuery: query},
 		},
 		Response: cassette.Response{StatusCode: http.StatusOK, Headers: http.Header{}},
-	}}); err != nil {
-		t.Fatal(err)
-	}
-
-	return doc.Paths["/a"].Get
+	}})
 }
 
 func param(t *testing.T, op *openapi.Operation, name string) *openapi.Parameter {
@@ -58,9 +65,10 @@ func schemaOf(p *openapi.Parameter) *openapi.Schema {
 	return p.Schema
 }
 
-// TestEnrich_DigitsDeclaredString: a parameter the specification declares a string takes a value of digits, sent
-// with a plus or a leading zero or neither, and keeps the value as its example.
-func TestEnrich_DigitsDeclaredString(t *testing.T) {
+// TestEnrich_TextDeclaredString: a value sent as text never contradicts a declared string, so a parameter the
+// specification declares a string takes digits, sent with a plus or a leading zero or neither, true and a comma
+// list, and keeps the value as its example.
+func TestEnrich_TextDeclaredString(t *testing.T) {
 	t.Parallel()
 
 	const (
@@ -72,7 +80,7 @@ func TestEnrich_DigitsDeclaredString(t *testing.T) {
 		return `{"name":"` + name + `","in":"` + in + `","required":true,"schema":{"type":"string","maxLength":60}}`
 	}
 
-	for _, value := range []string{"+966551234567", "01001234567", "966551234567"} {
+	for _, value := range []string{"+966551234567", "01001234567", "966551234567", "true", "a,b"} {
 		for name, spec := range map[string]string{
 			"operation": start + `"parameters":[` + declared("number", "query") + `],` + result + `}`,
 			"component": start + result + `,"components":{"parameters":{"Number":` + declared("number", "query") + `}}}`,
@@ -87,6 +95,10 @@ func TestEnrich_DigitsDeclaredString(t *testing.T) {
 
 				if got := string(s.Example); got != `"`+value+`"` {
 					t.Fatalf("example %s, want %q", got, value)
+				}
+
+				if p := param(t, enrichOne(t, spec, url.Values{"number": {value}}.Encode(), nil), "number"); p.Explode != nil {
+					t.Fatalf("explode %v, want it unset", *p.Explode)
 				}
 			})
 		}
