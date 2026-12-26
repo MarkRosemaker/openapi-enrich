@@ -11,9 +11,8 @@ Work not yet done. An entry is deleted once it is.
 ## Parameters
 
 - **Numbers in a query:** `52.5` is taken for a string, so `lat=52` and
-  `lat=52.5` become a string or a number. `01234` is taken for an integer,
-  which loses its zero. Both would change parameters that are inferred
-  already.
+  `lat=52.5` become a string or a number. That would change parameters that
+  are inferred already.
 - **A header that some calls leave out** stays required.
 - **Names of path parameters** after another one: `/days/2026/12/24` becomes
   `/days/{dayId}/{2026Id}/{12Id}`.
