@@ -24,6 +24,12 @@ What it infers:
 - **Request bodies** — JSON bodies produce inline object schemas.
 - **Responses** — JSON, XML, text/plain, and text/html responses are modeled;
   repeated observations are merged.
+- **Errors the default response holds** — an error with a status the
+  operation does not declare is its `default` response, as the specification
+  says, where that response describes the body: a JSON object whose members
+  its schema declares, all it requires among them, as Neon's 404 for an
+  unknown project is its `GeneralError`. It is merged there, and gets no
+  response of its own, with a type of its own for the same error.
 - **JSON-LD in HTML** — a text/html page that carries JSON-LD, as schema.org
   data in `<script type="application/ld+json">` elements, gets the schema of
   that data: a JSON array of what the elements hold, inferred as JSON is. Its
