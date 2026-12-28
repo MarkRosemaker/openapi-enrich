@@ -31,6 +31,11 @@ func TestUnixTimeFormat(t *testing.T) {
 		{"date", "1484248053486", openapi.FormatDateTimeMs},
 		{"createdAtSeconds", "0", openapi.FormatDateTime},
 		{"estimated_wait_seconds", "0", ""},
+		// "time" before a unit may be a duration: Neon's compute_time_seconds is one
+		{"compute_time_seconds", "0", ""},
+		{"responseTimeMs", "250", openapi.FormatDurationMs},
+		{"end_time_seconds", "1796529600", openapi.FormatDateTime},
+		{"endTimeMs", "1796529600000", openapi.FormatDateTimeMs},
 		// nor is what only says it is a time and holds no time
 		{"time", "18", ""},
 		{"created_at", "0", ""},
