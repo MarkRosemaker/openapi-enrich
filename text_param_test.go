@@ -153,3 +153,63 @@ func TestEnrich_DigitsInferred(t *testing.T) {
 		})
 	}
 }
+
+// TestEnrich_Decimals: a decimal in a query is a number where one is declared, however it is written, and where nothing
+// is, if it is written the way a number is written back. A declared string stays one.
+func TestEnrich_Decimals(t *testing.T) {
+	t.Parallel()
+
+	const (
+		number = `{"type":"number","format":"float","minimum":-90}`
+		list   = `{"type":"array","items":{"type":"number"}}`
+		codes  = `{"type":"array","items":{"type":"string"}}`
+	)
+
+	for _, tc := range []struct {
+		declared, query string // the schema of the parameter p, if any, and the query of the call
+		want            openapi.DataType
+		items           openapi.DataType
+		format          openapi.Format // of the number, or of the items
+	}{
+		{"", "p=48.87063", openapi.TypeNumber, "", openapi.FormatDouble},
+		{"", "p=-0.5", openapi.TypeNumber, "", openapi.FormatDouble},
+		{"", "p=1.10", openapi.TypeString, "", ""},
+		{"", "p=1.5.1", openapi.TypeString, "", ""},
+		{"", "p=52.52,13", openapi.TypeArray, openapi.TypeNumber, openapi.FormatDouble},
+		{number, "p=48.870", openapi.TypeNumber, "", openapi.FormatFloat},
+		{number, "p=48.87", openapi.TypeNumber, "", openapi.FormatFloat},
+		{number, "p=48", openapi.TypeNumber, "", openapi.FormatFloat},
+		{`{"type":"integer"}`, "p=48.50", openapi.TypeNumber, "", ""},
+		{`{"type":"string"}`, "p=48.87", openapi.TypeString, "", ""},
+		{list, "p=52.520,13", openapi.TypeArray, openapi.TypeNumber, openapi.FormatDouble},
+		{list, "p=52.5&p=13.40", openapi.TypeArray, openapi.TypeNumber, openapi.FormatDouble},
+		{list, "p=52.50", openapi.TypeArray, openapi.TypeNumber, openapi.FormatDouble},
+		{codes, "p=69002", openapi.TypeArray, openapi.TypeString, ""},
+		{codes, "p=1.5,2", openapi.TypeArray, openapi.TypeString, ""},
+	} {
+		t.Run(tc.declared+tc.query, func(t *testing.T) {
+			t.Parallel()
+
+			var params string
+			if tc.declared != "" {
+				params = `"parameters":[{"name":"p","in":"query","schema":` + tc.declared + `}],`
+			}
+
+			s := schemaOf(param(t, enrichOne(t, `{"openapi":"3.1.0","info":{"title":"t","version":"1"},"servers":[{"url":"https://api.example.com"}],"paths":{"/a":{"get":{`+
+				params+`"responses":{"200":{"description":"OK"}}}}}}`, tc.query, nil), "p"))
+			if s.Type != tc.want {
+				t.Fatalf("got %q, want %q", s.Type, tc.want)
+			}
+
+			if tc.items != "" {
+				if s = s.Items; s.Type != tc.items {
+					t.Fatalf("got items %q, want %q", s.Type, tc.items)
+				}
+			}
+
+			if s.Type == openapi.TypeNumber && s.Format != tc.format {
+				t.Errorf("got format %q, want %q", s.Format, tc.format)
+			}
+		})
+	}
+}
