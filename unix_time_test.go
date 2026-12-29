@@ -41,6 +41,9 @@ func TestUnixTimeFormat(t *testing.T) {
 		{"created_at", "0", ""},
 		{"timeout_ms", "30000", openapi.FormatDurationMs},
 		{"updated_at_ms", "0", openapi.FormatDateTimeMs},
+		// recorded: time.foo
+		{"unix_ms", "1798566476316", openapi.FormatDateTimeMs},
+		{"unix_seconds", "0", openapi.FormatDateTime},
 		{"count", "1795619686000", ""},
 		{"duration", "446", ""},
 	} {
