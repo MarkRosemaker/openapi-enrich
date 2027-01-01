@@ -232,6 +232,23 @@ func TestNewSchemaFromJSON_TupleArray_NoPartialMutation(t *testing.T) {
 	}
 }
 
+// TestNewSchemaFromJSON_TupleArray_ObjectAndArray covers a tuple of an object and an array, as the World Bank's page
+// details and results: as the values of one property they merge into a union, but side by side they are positions.
+func TestNewSchemaFromJSON_TupleArray_ObjectAndArray(t *testing.T) {
+	s, err := newSchemaFromJSON([]byte(`[{"page": "1"}, [{"id": "IBD"}]]`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if s.Items != nil || len(s.PrefixItems) != 2 {
+		t.Fatalf("got items %+v and %d prefixItems, want a tuple of 2", s.Items, len(s.PrefixItems))
+	}
+
+	if a, b := s.PrefixItems[0].Type, s.PrefixItems[1].Type; a != openapi.TypeObject || b != openapi.TypeArray {
+		t.Errorf("got a tuple of %q and %q, want an object and an array", a, b)
+	}
+}
+
 func TestNewSchemaFromJSON_NumericKeyObject(t *testing.T) {
 	// Objects whose keys are all stringified integers should be inferred as
 	// additionalProperties maps, not explicit properties.
