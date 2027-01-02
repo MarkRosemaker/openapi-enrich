@@ -356,3 +356,45 @@ func TestEnrich_DeclaredAPIKeysTogether(t *testing.T) {
 		t.Errorf("security is %v, want %v", got, both)
 	}
 }
+
+func TestEnrich_KeyAndTokenTogether(t *testing.T) {
+	// A request that carries a key and a bearer token says they go together: it meets a requirement that lists both,
+	// or one of the two alone, and where nothing is known yet, both are what the operation requires.
+	key := openapi.SecurityRequirement{"key": {}}
+	token := openapi.SecurityRequirement{"token": {}}
+	both := openapi.SecurityRequirement{"key": {}, "token": {}}
+
+	for name, tc := range map[string]struct{ declared, want openapi.SecurityRequirements }{
+		"both":         {openapi.SecurityRequirements{both}, openapi.SecurityRequirements{both}},
+		"either":       {openapi.SecurityRequirements{key, token}, openapi.SecurityRequirements{key, token}},
+		"key alone":    {openapi.SecurityRequirements{key}, openapi.SecurityRequirements{key}},
+		"optional":     {openapi.SecurityRequirements{anonymous}, openapi.SecurityRequirements{anonymous, both}},
+		"none so far":  {openapi.SecurityRequirements{}, openapi.SecurityRequirements{anonymous, both}},
+		"not declared": {nil, openapi.SecurityRequirements{both}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			doc := docWithOps(&openapi.Operation{Security: tc.declared})
+			doc.Components.SecuritySchemes = openapi.SecuritySchemes{}
+			doc.Components.SecuritySchemes.Set("key", &openapi.SecuritySchemeRef{Value: &openapi.SecurityScheme{
+				Type: openapi.SecuritySchemeTypeAPIKey, In: openapi.SecuritySchemeInHeader, Name: "simkl-api-key",
+			}})
+			doc.Components.SecuritySchemes.Set("token", &openapi.SecuritySchemeRef{Value: &openapi.SecurityScheme{
+				Type: openapi.SecuritySchemeTypeHTTP, Scheme: openapi.SecuritySchemeBearer,
+			}})
+
+			if err := Enrich(doc, cassette.Interactions{{
+				Request: cassette.Request{
+					Method: http.MethodGet, URL: url.URL{Scheme: "https", Host: "api.example.com", Path: "/a"},
+					Headers: http.Header{"Authorization": {"Bearer ***"}, "Simkl-Api-Key": {"***"}},
+				},
+				Response: cassette.Response{StatusCode: http.StatusNoContent},
+			}}); err != nil {
+				t.Fatal(err)
+			}
+
+			if got := effectiveSecurity(doc, doc.Paths["/a"].Get, false); !sameRequirements(got, tc.want) {
+				t.Errorf("security is %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
