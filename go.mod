@@ -5,11 +5,11 @@ go 1.27
 require (
 	github.com/MarkRosemaker/cassette v0.0.0-20261231230138-886d80a2030d
 	github.com/MarkRosemaker/errpath v0.0.0-20261231230128-10475af78cfb
-	github.com/MarkRosemaker/openapi v0.0.0-20261231230147-419fd66f9756
-	github.com/MarkRosemaker/openapi-edit v0.0.0-20261231230201-4cb0c2347da0
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261231230200-10ba4f90a2c2
+	github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42
+	github.com/MarkRosemaker/openapi-edit v0.0.0-20270102050348-061a1ec543fd
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20270102050348-9b5444602b01
 	github.com/ettle/strcase v0.2.0
-	github.com/go-api-libs/api v0.0.0-20270102020838-b5139a4b0365
+	github.com/go-api-libs/api v0.0.0-20270102050315-d470c84f74ee
 	github.com/go-api-libs/types v0.0.0-20261231230127-5d0bd9998b2a
 )
 
