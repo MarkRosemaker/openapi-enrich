@@ -372,9 +372,9 @@
     },
     "parameters": {
       "VersionHeader": {
-        "name": "Api-Version",
+        "name": "API-Version",
         "in": "header",
-        "description": "A parameter a new operation sends is referred to here, under a name of its own, not declared again.",
+        "description": "A parameter a new operation sends is referred to here, under a name of its own, not declared again. A header's name is one in any case, and keeps the one declared.",
         "required": true,
         "schema": {
           "type": "string",
